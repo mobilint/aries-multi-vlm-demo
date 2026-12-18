@@ -1,0 +1,45 @@
+Preset prompt review, 2026-11-24
+Model: mobilint/Qwen3-VL-2B-Instruct-Batch16, existing vLLM service on the demo host.
+Frozen original frames: Downloads/vlm-quality/cam-{0,4,15,29}.jpg (1280x720).
+Human review here means visual comparison by the coding assistant, not an independent annotator.
+
+Six questions were tested on four frames with baseline, common-system rewrite,
+task-specific rewrite, refined rewrite, and final sampling settings. Bag instructions
+were additionally compared on all four frames. These are prompt-development samples,
+not a held-out accuracy benchmark or validation on all 40 channels.
+
+Observed baseline failures:
+- Cam 0: both people standing, but sitting query said two were sitting.
+- Cam 15: people standing/walking, but sitting query invented seated people.
+- All four shirt searches returned Yes, confusing jackets/dresses/vests with shirts.
+- Cam 29 bag query: Yes, the man is carrying a box.
+- Talking query returned bare counts 2,2,1,3 from single still images.
+- Repetition and token-limit truncation occurred despite short-answer instructions.
+
+Selected changes:
+- Short system instruction; task-specific user instructions after the image.
+- Shirt query asks for clothing evidence before deciding.
+- Posture query explicitly distinguishes sitting from standing/walking.
+- Talking query asks for the observational limitation rather than an invented count.
+- Bag query asks for the carried object first and a trailing verdict. Parser accepts
+  that verdict and recognizes explicit 'not a bag' / 'no bag'.
+- temperature=0, repetition_penalty=1.1, max_tokens=64 (previously .2 and 128).
+
+Final sampled observations:
+- Shirt: correct absence in Cam 0,15,29; Cam 4 still calls a black dress a shirt.
+- Glasses: Cam 29 positive correct; Cam 0 visible glasses missed. Distant-face negatives
+  do not establish absence; this remains a limitation.
+- Sitting: correct presence/absence in all four samples, but some extra location details
+  in the lounge response are inaccurate.
+- Talking: all four final responses avoid an exact count, but some explanations still
+  speculate about conversation/posture. Do not treat this as audio/activity recognition.
+- Scene: shorter and relevant, with occasional unsupported 'work' or conversation wording.
+- Bag final: Cam 0 'nothing, no bag.'; Cam 4 'A backpack on a shoulder. Yes.';
+  Cam 29 'A cardboard box, not a bag. No.'; Cam 15 false-positive backpack remains.
+- Final 24-response sampling run had no finish_reason=length; the bag follow-up also
+  finished normally. This does not guarantee repetition cannot recur.
+
+Highlighting is restricted to yes/no questions (including the bag preset). Search and
+scene outputs do not become matches merely because the model spontaneously says Yes.
+Remaining visual false positives require further evaluation/model improvements; they
+are not fixed by formatting rules. No channel-specific answers are hardcoded.

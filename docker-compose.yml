@@ -1,0 +1,65 @@
+networks:
+  mblt_int:
+    external: true
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: frontend.Dockerfile
+    ports:
+      - "3000:3000"
+    networks: [mblt_int]
+
+  backend_vlm:
+    build:
+      context: ./backend_vlm
+      dockerfile: backend.Dockerfile
+    privileged: true
+    # vLLM exchanges requests through /dev/shm (about 160 MiB for three data-parallel
+    # engines); the container default of 64 MiB fails engine start-up.
+    shm_size: "1g"
+    environment:
+      HF_HUB_OFFLINE: "1"
+      VLLM_MODEL: "${VLLM_MODEL:-mobilint/Qwen3-VL-4B-Instruct-Batch16}"
+      # 1 runs one engine on the three cards (see backend_vlm/start.sh); 3 runs one engine per card.
+      VLLM_DATA_PARALLEL_SIZE: "${VLLM_DATA_PARALLEL_SIZE:-1}"
+      # Empty takes start.sh's default for one engine.
+      VLLM_MODEL_LOADER_EXTRA_CONFIG: "${VLLM_MODEL_LOADER_EXTRA_CONFIG:-}"
+      VLLM_MAX_PIXELS: "${VLLM_MAX_PIXELS:-230400}"
+      # Off fits a 16 GB host; set 1 on a 32 GB host (recommended for exhibitions).
+      VLLM_ENABLE_PREFIX_CACHING: "${VLLM_ENABLE_PREFIX_CACHING:-0}"
+      VLM_MAX_CONCURRENCY: "${VLM_MAX_CONCURRENCY:-48}"
+      # The gateway takes each batch's camera frames from the vision service.
+      VISION_URL: "http://backend_vision:8081"
+      # glibc keeps freed memory in per-thread arenas; with these the vLLM engines held
+      # ~0.7 GB less under load and returned it between batches, with no slowdown.
+      MALLOC_ARENA_MAX: "2"
+      MALLOC_MMAP_THRESHOLD_: "131072"
+      MALLOC_TRIM_THRESHOLD_: "131072"
+    volumes:
+      - ./backend_vlm/src:/src
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+      - /dev:/dev
+      - ./core_allocation.yaml:/etc/aries/core_allocation.yaml:ro
+    ports:
+      - "5000:5000"
+    networks: [mblt_int]
+
+  backend_vision:
+    build:
+      context: ./backend_vision
+      dockerfile: vision.Dockerfile
+    privileged: true
+    environment:
+      # Same allocator settings as backend_vlm; ~0.2 GB less for the 40 feeders.
+      MALLOC_ARENA_MAX: "2"
+      MALLOC_MMAP_THRESHOLD_: "131072"
+      MALLOC_TRIM_THRESHOLD_: "131072"
+    volumes:
+      - ./backend_vision/assets:/workspace/assets:ro
+      - /dev:/dev
+      - ./core_allocation.yaml:/etc/aries/core_allocation.yaml:ro
+    ports:
+      - "18081:8081"
+    networks: [mblt_int]

@@ -1,0 +1,21 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Multi VLM Demo gateway"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "flask",
+    "flask-socketio",
+    # transformers-mblt 0.8 needs 2.x; the gateway reads the same NPUDeviceTracker metrics there.
+    "mblt-tracker>=2.0.0,<3",
+    # Installed from the wheels in wheels/ (see wheels/SOURCES.txt), built from main ahead of the next
+    # PyPI releases: one engine spreads its batch and image encoding over every card of a dev_no list
+    # (vllm-mblt #74, transformers-mblt #59). Install with
+    #   uv pip install -r pyproject.toml wheels/*.whl
+    "vllm-mblt",
+    "transformers-mblt",
+]
+
+[tool.black]
+line-length = 120

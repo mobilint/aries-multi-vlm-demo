@@ -1,0 +1,5 @@
+{
+  "Find People who are sitting.": "Find anyone seated on a chair, couch, bench or step. Standing, walking and leaning do not count. If you find one, describe that person in one short sentence. If nobody is seated, say \"No one is sitting\" and add in a few words what the people are doing.",
+  "Find Someone with glasses.": "Find anyone wearing eyeglasses; look at each visible face. If you find one, say who wears them in one short sentence. If no eyeglasses are visible, or every face is too small or turned away to tell, say \"No one with glasses is visible\".",
+  "Find Someone wearing black shirts.": "Find anyone wearing a black shirt, T-shirt, blouse or top. Black jackets, blazers, dresses and pants do not count. If you find one, describe that person in one short sentence. If none, say \"No one is wearing a black shirt\" and name the visible shirt colors."
+}

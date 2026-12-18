@@ -1,0 +1,6 @@
+{
+  "Is anyone carrying a bag?": "Look for bags: handbags, backpacks, shoulder bags, briefcases, tote bags. Boxes, folders, laptops, tablets, cups and papers are not bags. Answer \"Yes.\" or \"No.\" first, then name what is carried in a few words.",
+  "Find People who are sitting.": "Is anyone visibly seated on a chair, couch, bench or step? Standing, walking and leaning do not count. Answer \"Yes.\" or \"No.\" first, then describe one seated person in a few words.",
+  "Find Someone with glasses.": "Look at each visible face for eyeglasses on the nose. Answer \"Yes.\" or \"No.\" first, then say who wears them in a few words. If no face is close enough to tell, answer \"No.\"",
+  "Find Someone wearing black shirts.": "Is anyone wearing a black shirt, T-shirt, blouse or top? Black jackets, blazers, dresses and pants do not count. Answer \"Yes.\" or \"No.\" first, then describe that person in a few words."
+}

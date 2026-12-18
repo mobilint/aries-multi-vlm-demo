@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type = Application
+Name = Clear Multi VLM
+Icon = clear-demo.png
+Exec = /usr/bin/env bash -lc 'cd "$HOME/aries-multi-vlm-demo" && ./stop.sh'
+Terminal = true

@@ -1,0 +1,6 @@
+# Optional override for environments that need to download the VLM image/model
+# at container startup. The production demo uses the NPU-only base compose file.
+services:
+  backend_vlm:
+    environment:
+      HF_HUB_OFFLINE: "0"

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type = Application
+Name = Multi VLM
+Icon = multi-vlm-demo.png
+Exec = /usr/bin/env bash -lc 'cd "$HOME/aries-multi-vlm-demo" && ./run.sh'
+Terminal = true

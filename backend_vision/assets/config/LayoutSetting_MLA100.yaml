@@ -1,0 +1,45 @@
+image_layout: []
+
+# 1920x1080 main screen: vision panel content is 724x956 inside a 20px left inset.
+# 36 compact channels: 133x76, with a uniform 4px gap. Four live zones span 3 rows.
+worker_layout:
+  - {feeder_index: 4, model_index: 0, roi: [0, 0, 133, 76]}
+  - {feeder_index: 5, model_index: 0, roi: [137, 0, 133, 76]}
+  - {feeder_index: 6, model_index: 0, roi: [274, 0, 133, 76]}
+  - {feeder_index: 7, model_index: 0, roi: [0, 80, 133, 76]}
+  - {feeder_index: 8, model_index: 0, roi: [137, 80, 133, 76]}
+  - {feeder_index: 9, model_index: 0, roi: [274, 80, 133, 76]}
+  - {feeder_index: 10, model_index: 0, roi: [0, 160, 133, 76]}
+  - {feeder_index: 11, model_index: 0, roi: [137, 160, 133, 76]}
+  - {feeder_index: 12, model_index: 0, roi: [274, 160, 133, 76]}
+  - {feeder_index: 13, model_index: 0, roi: [0, 240, 133, 76]}
+  - {feeder_index: 14, model_index: 0, roi: [137, 240, 133, 76]}
+  - {feeder_index: 15, model_index: 0, roi: [274, 240, 133, 76]}
+  - {feeder_index: 16, model_index: 0, roi: [0, 320, 133, 76]}
+  - {feeder_index: 17, model_index: 0, roi: [137, 320, 133, 76]}
+  - {feeder_index: 18, model_index: 0, roi: [274, 320, 133, 76]}
+  - {feeder_index: 19, model_index: 0, roi: [0, 400, 133, 76]}
+  - {feeder_index: 20, model_index: 0, roi: [137, 400, 133, 76]}
+  - {feeder_index: 21, model_index: 0, roi: [274, 400, 133, 76]}
+  - {feeder_index: 22, model_index: 0, roi: [0, 480, 133, 76]}
+  - {feeder_index: 23, model_index: 0, roi: [137, 480, 133, 76]}
+  - {feeder_index: 24, model_index: 0, roi: [274, 480, 133, 76]}
+  - {feeder_index: 25, model_index: 0, roi: [0, 560, 133, 76]}
+  - {feeder_index: 26, model_index: 0, roi: [137, 560, 133, 76]}
+  - {feeder_index: 27, model_index: 0, roi: [274, 560, 133, 76]}
+  - {feeder_index: 28, model_index: 0, roi: [0, 640, 133, 76]}
+  - {feeder_index: 29, model_index: 0, roi: [137, 640, 133, 76]}
+  - {feeder_index: 30, model_index: 0, roi: [274, 640, 133, 76]}
+  - {feeder_index: 31, model_index: 0, roi: [0, 720, 133, 76]}
+  - {feeder_index: 32, model_index: 0, roi: [137, 720, 133, 76]}
+  - {feeder_index: 33, model_index: 0, roi: [274, 720, 133, 76]}
+  - {feeder_index: 34, model_index: 0, roi: [0, 800, 133, 76]}
+  - {feeder_index: 35, model_index: 0, roi: [137, 800, 133, 76]}
+  - {feeder_index: 36, model_index: 0, roi: [274, 800, 133, 76]}
+  - {feeder_index: 37, model_index: 0, roi: [0, 880, 133, 76]}
+  - {feeder_index: 38, model_index: 0, roi: [137, 880, 133, 76]}
+  - {feeder_index: 39, model_index: 0, roi: [274, 880, 133, 76]}
+  - {feeder_index: 0, model_index: 0, roi: [411, 0, 420, 236]}
+  - {feeder_index: 1, model_index: 0, roi: [411, 240, 420, 236]}
+  - {feeder_index: 2, model_index: 0, roi: [411, 480, 420, 236]}
+  - {feeder_index: 3, model_index: 0, roi: [411, 720, 420, 236]}

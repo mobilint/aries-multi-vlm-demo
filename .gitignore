@@ -1,0 +1,23 @@
+.vscode/
+__pycache__/
+.env
+uv.lock
+.hf_venv/
+.hf_upload_venv/
+.venv/
+backend_vlm/.venv/
+backend_vision/.cache/
+backend_vlm/eval/cases/
+backend_vlm/eval/results/
+backend_vlm/eval/.venv/
+backend_vision/assets/helmet/mxq/*.mxq
+backend_vision/assets/helmet/video/*.mp4
+backend_vision/build/
+backend_vlm/src/temp-*.jpg
+frontend/node_modules/
+frontend/.next/
+backend_vlm/bench/frames/
+backend_vlm/bench/results/
+
+# Local agent tool state
+.omc/
